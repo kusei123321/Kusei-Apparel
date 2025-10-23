@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cart - Kusei Apparel</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+    <style>
+
+    </style>
+</head>
+<body class="text-gray-800">
+    <div class="header-fixed-top shadow-md">    
+        <div class="bg-red-800 text-white text-xs font-medium text-center py-2">
+            ✨ ETHICAL STYLE | FREE SHIPPING OVER $100 ✨
+        </div>
+        
+        <header class="bg-gray-900 text-white shadow-lg">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center h-16">
+                <a href="index.html" class="text-xl font-extrabold tracking-widest flex items-center">
+                    <span class="mr-2 text-red-500">×</span> KUSEI APPAREL
+                </a>
+                
+                <div class="flex items-center space-x-6 text-sm">
+                    <nav class="hidden md:flex space-x-6">
+                        <a href="home.html" class="text-white hover:text-red-500 transition duration-150">Home</a>
+                        <a href="shop.html" class="text-white hover:text-red-500 transition duration-150">Shop/Products</a>
+                        <a href="about.html" class="text-white hover:text-red-500 transition duration-150">About Us</a>
+                        <a href="contact.html" class="text-white hover:text-red-500 transition duration-150">Contact</a>
+                    </nav>
+                    
+                    <a href="cart.html" class="text-red-500 transition duration-150 relative">
+                        Cart
+                        <span id="cart-count" class="absolute -top-1 -right-3 bg-red-500 text-white text-xs font-bold w-4 h-4 rounded-full flex items-center justify-center">
+                            0
+                        </span>
+                    </a>
+
+                    <div id="auth-links" class="flex items-center space-x-4">
+                        <a href="login.html" class="text-white hover:text-red-500 transition duration-150">Login</a>
+                    </div>
+                    <div id="user-links" class="hidden items-center space-x-4">
+                        <span id="user-display" class="text-white text-sm font-medium"></span>
+                        <button class="bg-gray-700 text-white py-1.5 px-3 rounded-md hover:bg-red-600 transition duration-150" onclick="logoutUser()">Logout</button>
+                    </div>
+                </div>
+            </div>
+        </header>
+    </div>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-10">
+        <div class="bg-white p-10 shadow-xl rounded-lg max-w-4xl mx-auto">
+            <h2 class="text-3xl font-bold mb-3 text-gray-900">Your Shopping Cart</h2>
+            <div class="section-title-line"></div>
+            
+            <!-- Login Required Message for Cart -->
+            <div id="cart-login-required" class="text-center py-10 hidden">
+                <div class="bg-yellow-50 border border-yellow-200 rounded-lg p-6 max-w-md mx-auto">
+                    <h3 class="text-xl font-semibold text-yellow-800 mb-4">Login Required</h3>
+                    <p class="text-yellow-700 mb-4">Please login to view your cart and proceed with your purchase.</p>
+                    <a href="login.html" class="bg-red-600 text-white px-6 py-2 rounded-md hover:bg-red-700 transition">
+                        Login Now
+                    </a>
+                </div>
+            </div>
+            
+            <div id="cart-content">
+                <div id="cart-items" class="space-y-4">
+                    <!-- Cart items will be rendered here -->
+                </div>
+                
+                <div id="cart-empty-message" class="text-center py-10 text-gray-500">
+                    Your cart is currently empty. <a href="shop.html" class="text-red-700 hover:underline">Start shopping</a>!
+                </div>
+                
+                <div id="cart-summary" class="mt-8 pt-4 border-t border-gray-200 space-y-3 hidden">
+                    <div class="flex justify-between text-xl font-bold text-gray-900">
+                        <span>Total:</span>
+                        <span id="cart-total">₱0.00</span>
+                    </div>
+                    <a href="checkout.html" class="block w-full bg-red-700 text-white font-semibold py-3 rounded-md shadow-lg hover:bg-red-600 transition duration-300 text-center">
+                        Proceed to Checkout
+                    </a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white mt-16 py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-sm text-gray-400">
+            &copy; 2024 Kusei Apparel. All Rights Reserved. | Designed with Simplicity and Conscience.
+        </div>
+    </footer>
+
+    <script>
+        // Cart and Authentication functionality
+        let cart = [];
+        const SHIPPING_THRESHOLD = 100;
+        const SHIPPING_FEE = 15.00;
+
+        // Check if user is logged in
+        function isLoggedIn() {
+            return localStorage.getItem('currentUser') !== null;
+        }
+
+        function calculateCartTotal() {
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            const shipping = subtotal >= SHIPPING_THRESHOLD ? 0 : SHIPPING_FEE;
+            const total = subtotal + shipping;
+            
+            return { subtotal, shipping, total };
+        }
+
+        function updateCartUI() {
+            const cartItemsContainer = document.getElementById('cart-items');
+            const cartEmptyMessage = document.getElementById('cart-empty-message');
+            const cartSummary = document.getElementById('cart-summary');
+            const cartCountElement = document.getElementById('cart-count');
+            const cartLoginRequired = document.getElementById('cart-login-required');
+            const cartContent = document.getElementById('cart-content');
+            
+            const totalQuantity = cart.reduce((sum, item) => sum + item.quantity, 0);
+            const { subtotal, total } = calculateCartTotal();
+            
+            // 1. Update Cart Count in Header
+            cartCountElement.textContent = totalQuantity;
+
+            // 2. Show/hide login required message
+            if (!isLoggedIn()) {
+                cartLoginRequired.classList.remove('hidden');
+                cartContent.classList.add('hidden');
+                return;
+            } else {
+                cartLoginRequired.classList.add('hidden');
+                cartContent.classList.remove('hidden');
+            }
+
+            // 3. Render Cart Items
+            cartItemsContainer.innerHTML = '';
+            if (cart.length === 0) {
+                cartEmptyMessage.classList.remove('hidden');
+                cartSummary.classList.add('hidden');
+                return;
+            }
+
+            cartEmptyMessage.classList.add('hidden');
+            cartSummary.classList.remove('hidden');
+
+            cart.forEach(item => {
+                const itemElement = document.createElement('div');
+                itemElement.className = 'flex items-center justify-between border-b py-3';
+                itemElement.innerHTML = `
+                    <div class="flex items-center space-x-4">
+                        <img src="https://placehold.co/80x80/94A3B8/ffffff?text=${item.name.replace(/ /g, '+')}" class="w-16 h-16 rounded-lg object-cover">
+                        <div>
+                            <p class="font-semibold text-gray-900">${item.name}</p>
+                            <p class="text-sm text-gray-500">Price: ₱${item.price.toFixed(2)}</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center space-x-4">
+                        <input type="number" min="1" value="${item.quantity}" onchange="updateItemQuantity('${item.id}', this.value)" 
+                               class="w-16 text-center border rounded-md p-1 text-gray-800">
+                        <span class="font-bold text-red-700 w-20 text-right">₱${(item.price * item.quantity).toFixed(2)}</span>
+                        <button onclick="removeItem('${item.id}')" class="text-gray-400 hover:text-red-500 transition">
+                            <!-- SVG Trash Icon -->
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-5 h-5">
+                                <path fill-rule="evenodd" d="M16.5 4.478v.227a48.84 48.84 0 0 1 3.255.334.75.75 0 0 0 .75-.706 1.5 1.5 0 0 0-1.5-1.5c-1.396 0-2.28 0-3.375 0V1.5a.75.75 0 0 0-1.5 0v1.5H9.75V1.5a.75.75 0 0 0-1.5 0v1.5H4.5a1.5 1.5 0 0 0-1.5 1.5.75.75 0 0 0 .75.706 48.855 48.855 0 0 1 3.255-.334v-.227h3.75V4.478h3.75zM12 2.25a.75.75 0 0 1 .75.75v1.5H11.25V3a.75.75 0 0 1 .75-.75zM6 6.75A.75.75 0 0 0 6.75 6h10.5a.75.75 0 0 0 .75-.75V5.25a.75.75 0 0 0-.75-.75H6.75a.75.75 0 0 0-.75.75v.75zm1.5 1.5v9.75a.75.75 0 0 0 1.5 0v-9.75h-1.5zM16.5 8.25v9.75a.75.75 0 0 0 1.5 0v-9.75h-1.5zM10.5 8.25v9.75a.75.75 0 0 0 1.5 0v-9.75h-1.5z"/>
+                            </svg>
+                        </button>
+                    </div>
+                `;
+                cartItemsContainer.appendChild(itemElement);
+            });
+
+            // 4. Update Summary
+            document.getElementById('cart-total').textContent = `₱${total.toFixed(2)}`;
+        }
+        
+        function updateItemQuantity(itemId, quantity) {
+            if (!isLoggedIn()) {
+                alert('Please login to modify cart');
+                window.location.href = 'login.html';
+                return;
+            }
+
+            const newQuantity = parseInt(quantity);
+            const item = cart.find(item => item.id === itemId);
+            if (item && newQuantity >= 1) {
+                item.quantity = newQuantity;
+                updateCartUI();
+            }
+        }
+        
+        function removeItem(itemId) {
+            if (!isLoggedIn()) {
+                alert('Please login to modify cart');
+                window.location.href = 'login.html';
+                return;
+            }
+
+            cart = cart.filter(item => item.id !== itemId);
+            updateCartUI();
+        }
+
+        function updateAuthUI(loggedIn, displayName = '') {
+            const authLinks = document.getElementById('auth-links');
+            const userLinks = document.getElementById('user-links');
+            const userDisplay = document.getElementById('user-display');
+            
+            if (loggedIn) {
+                authLinks.classList.add('hidden');
+                userLinks.classList.remove('hidden');
+                userDisplay.textContent = `Welcome, ${displayName}!`;
+            } else {
+                authLinks.classList.remove('hidden');
+                userLinks.classList.add('hidden');
+            }
+        }
+
+        function logoutUser() {
+            localStorage.removeItem('currentUser');
+            updateAuthUI(false);
+            window.location.href = 'index.html';
+        }
+
+        // Check if user is already logged in
+        function checkExistingSession() {
+            const currentUser = localStorage.getItem('currentUser');
+            if (currentUser) {
+                const user = JSON.parse(currentUser);
+                updateAuthUI(true, user.name);
+            }
+        }
+
+        // Expose to window for inline calls
+        window.updateItemQuantity = updateItemQuantity;
+        window.removeItem = removeItem;
+        window.logoutUser = logoutUser;
+
+        // --- INITIALIZATION ---
+        window.addEventListener('load', () => {
+            // Initial cart UI update and session check
+            updateCartUI();
+            checkExistingSession();
+        });
+    </script>
+</body>
+</html>

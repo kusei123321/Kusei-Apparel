@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - Kusei Apparel</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+    <style>
+
+    </style>
+</head>
+<body class="text-gray-800">
+    <div class="header-fixed-top shadow-md">    
+        <div class="bg-red-800 text-white text-xs font-medium text-center py-2">
+            ✨ ETHICAL STYLE | FREE SHIPPING OVER $100 ✨
+        </div>
+        
+        <header class="bg-gray-900 text-white shadow-lg">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center h-16">
+                <a href="index.html" class="text-xl font-extrabold tracking-widest flex items-center">
+                    <span class="mr-2 text-red-500">×</span> KUSEI APPAREL
+                </a>
+                
+                <div class="flex items-center space-x-6 text-sm">
+                    <nav class="hidden md:flex space-x-6">
+                        <a href="home.html" class="text-white hover:text-red-500 transition duration-150">Home</a>
+                        <a href="shop.html" class="text-white hover:text-red-500 transition duration-150">Shop/Products</a>
+                        <a href="about.html" class="text-red-500 transition duration-150">About Us</a>
+                        <a href="contact.html" class="text-white hover:text-red-500 transition duration-150">Contact</a>
+                    </nav>
+                    
+                    <a href="cart.html" class="text-white hover:text-red-500 transition duration-150 relative">
+                        Cart
+                        <span id="cart-count" class="absolute -top-1 -right-3 bg-red-500 text-white text-xs font-bold w-4 h-4 rounded-full flex items-center justify-center opacity-0 transition-opacity duration-300">
+                            0
+                        </span>
+                    </a>
+
+                    <div id="auth-links" class="flex items-center space-x-4">
+                        <a href="login.html" class="text-white hover:text-red-500 transition duration-150">Login</a>
+                    </div>
+                    <div id="user-links" class="hidden items-center space-x-4">
+                        <span id="user-display" class="text-white text-sm font-medium"></span>
+                        <button class="bg-gray-700 text-white py-1.5 px-3 rounded-md hover:bg-red-600 transition duration-150" onclick="logoutUser()">Logout</button>
+                    </div>
+                </div>
+            </div>
+        </header>
+    </div>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-10">
+        <div class="bg-white p-10 shadow-xl rounded-lg max-w-4xl mx-auto">
+            <h2 class="text-3xl font-bold mb-3 text-gray-900">Our Story: The Kusei Vision</h2>
+            <div class="section-title-line"></div>
+            <p class="mb-6 text-gray-700 leading-relaxed">
+            "Kusei Apparel", derived from a concept meaning "emptiness" or "openness," inspires our design philosophy. We believe true style comes from simplicity and mindful consumption.
+            </p>
+            <p class="mb-8 text-gray-700 leading-relaxed">
+                Founded in 2024, Kusei Apparel commits to ethical sourcing, transparent supply chains, and producing garments that prioritize both the planet and the wearer.
+            </p>
+
+            <h3 class="text-xl font-bold mb-4 border-b pb-2 text-gray-900">Core Values</h3>
+            <ul class="list-none space-y-3">
+                <li class="flex items-start">
+                    <span class="text-red-700 font-bold mr-2 mt-1">•</span>
+                    <p class="text-gray-700"><strong class="text-gray-900">Minimalism:</strong> Clean lines and versatile designs.</p>
+                </li>
+                <li class="flex items-start">
+                    <span class="text-red-700 font-bold mr-2 mt-1">•</span>
+                    <p class="text-gray-700"><strong class="text-gray-900">Sustainability:</strong> Using recycled and organic materials.</p>
+                </li>
+                <li class="flex items-start">
+                    <span class="text-red-700 font-bold mr-2 mt-1">•</span>
+                    <p class="text-gray-700"><strong class="text-gray-900">Quality:</strong> Durability and comfort in every stitch.</p>
+                </li>
+            </ul>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white mt-16 py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-sm text-gray-400">
+            &copy; 2024 Kusei Apparel. All Rights Reserved. | Designed with Simplicity and Conscience.
+        </div>
+    </footer>
+
+    <script>
+        // Cart and Authentication functionality
+        let cart = [];
+
+        // Check if user is logged in
+        function isLoggedIn() {
+            return localStorage.getItem('currentUser') !== null;
+        }
+
+        function updateCartUI() {
+            const cartCountElement = document.getElementById('cart-count');
+            
+            const totalQuantity = cart.reduce((sum, item) => sum + item.quantity, 0);
+            
+            // Update Cart Count in Header
+            cartCountElement.textContent = totalQuantity;
+            cartCountElement.classList.toggle('opacity-0', totalQuantity === 0);
+        }
+
+        function updateAuthUI(loggedIn, displayName = '') {
+            const authLinks = document.getElementById('auth-links');
+            const userLinks = document.getElementById('user-links');
+            const userDisplay = document.getElementById('user-display');
+            
+            if (loggedIn) {
+                authLinks.classList.add('hidden');
+                userLinks.classList.remove('hidden');
+                userDisplay.textContent = `Welcome, ${displayName}!`;
+            } else {
+                authLinks.classList.remove('hidden');
+                userLinks.classList.add('hidden');
+            }
+        }
+
+        function logoutUser() {
+            localStorage.removeItem('currentUser');
+            updateAuthUI(false);
+            window.location.href = 'index.html';
+        }
+
+        // Check if user is already logged in
+        function checkExistingSession() {
+            const currentUser = localStorage.getItem('currentUser');
+            if (currentUser) {
+                const user = JSON.parse(currentUser);
+                updateAuthUI(true, user.name);
+            }
+        }
+
+        // --- INITIALIZATION ---
+        window.addEventListener('load', () => {
+            // Initial cart UI update and session check
+            updateCartUI();
+            checkExistingSession();
+        });
+    </script>
+</body>
+</html>

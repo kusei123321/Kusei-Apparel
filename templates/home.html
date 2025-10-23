@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kusei Apparel</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+    <style>
+
+    </style>
+</head>
+<body class="text-gray-800">
+    <div class="header-fixed-top shadow-md">    
+        <div class="bg-red-800 text-white text-xs font-medium text-center py-2">
+            ✨ ETHICAL STYLE | FREE SHIPPING OVER $100 ✨
+        </div>
+        
+        <header class="bg-gray-900 text-white shadow-lg">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center h-16">
+                <a href="index.html" class="text-xl font-extrabold tracking-widest flex items-center">
+                    <span class="mr-2 text-red-500">×</span> KUSEI APPAREL
+                </a>
+                
+                <div class="flex items-center space-x-6 text-sm">
+                    <nav class="hidden md:flex space-x-6">
+                        <a href="home.html" class="text-red-500 transition duration-150">Home</a>
+                        <a href="shop.html" class="text-white hover:text-red-500 transition duration-150">Shop/Products</a>
+                        <a href="about.html" class="text-white hover:text-red-500 transition duration-150">About Us</a>
+                        <a href="contact.html" class="text-white hover:text-red-500 transition duration-150">Contact</a>
+                    </nav>
+                    
+                    <a href="cart.html" class="text-white hover:text-red-500 transition duration-150 relative">
+                        Cart
+                        <span id="cart-count" class="absolute -top-1 -right-3 bg-red-500 text-white text-xs font-bold w-4 h-4 rounded-full flex items-center justify-center opacity-0 transition-opacity duration-300">
+                            0
+                        </span>
+                    </a>
+
+                    <div id="auth-links" class="flex items-center space-x-4">
+                        <a href="login.html" class="text-white hover:text-red-500 transition duration-150">Login</a>
+                    </div>
+                    <div id="user-links" class="hidden items-center space-x-4">
+                        <span id="user-display" class="text-white text-sm font-medium"></span>
+                        <button class="bg-gray-700 text-white py-1.5 px-3 rounded-md hover:bg-red-600 transition duration-150" onclick="logoutUser()">Logout</button>
+                    </div>
+                </div>
+            </div>
+        </header>
+    </div>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-10">
+        <div class="flex flex-col items-center justify-center min-h-[70vh] text-center p-8 bg-white shadow-xl rounded-lg">
+            <h1 class="text-4xl sm:text-6xl font-black mb-4 tracking-tight text-gray-900">
+                KUSEI APPAREL
+            </h1>
+            <div class="w-24 h-1 bg-amber-500 my-4"></div>
+            <h2 class="text-xl sm:text-2xl font-medium mb-8 text-gray-700">
+                Minimalist design. Maximum conscience.
+            </h2>
+            <p class="max-w-xl mb-12 text-lg text-gray-600">
+                Discover high-quality, sustainable clothing built for enduring style and comfort. Our core philosophy is rooted in simplicity and mindful consumption, creating essential pieces that transcend fleeting trends.
+            </p>
+            <a href="shop.html" class="bg-gray-900 text-white font-semibold py-3 px-8 rounded-full shadow-lg hover:bg-red-700 transition duration-300 transform hover:scale-105">
+                Shop The New Collection
+            </a>
+        </div>
+
+        <!-- Featured Products Section -->
+        <div class="mt-16 bg-white p-10 shadow-xl rounded-lg">
+            <h2 class="text-3xl font-bold mb-3 text-gray-900 text-center">Featured Products</h2>
+            <div class="section-title-line mx-auto"></div>
+            <p class="text-lg text-gray-600 mb-8 text-center">
+                Discover our most popular sustainable pieces
+            </p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Featured Product 1 -->
+                <div class="bg-gray-50 border border-gray-200 rounded-lg overflow-hidden shadow-md hover:shadow-xl transition duration-300">
+                    <img src="https://placehold.co/600x400/1E3A8A/ffffff?text=Kuseli+Cap" alt="Kuseli Cap" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <h3 class="text-xl font-semibold text-gray-900">Kuseli Cap</h3>
+                        <p class="text-gray-600 mb-2">Premium cotton, adjustable fit</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-lg font-bold text-red-700">₱500.00</span>
+                            <a href="shop.html" class="text-sm text-gray-700 hover:text-red-500 transition">View Details →</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Featured Product 2 -->
+                <div class="bg-gray-50 border border-gray-200 rounded-lg overflow-hidden shadow-md hover:shadow-xl transition duration-300">
+                    <img src="https://placehold.co/600x400/4B5563/ffffff?text=Casual+T-Shirt" alt="Casual T-Shirt" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <h3 class="text-xl font-semibold text-gray-900">Casual T-Shirt</h3>
+                        <p class="text-gray-600 mb-2">Soft cotton, comfortable fit</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-lg font-bold text-red-700">₱690.00</span>
+                            <a href="shop.html" class="text-sm text-gray-700 hover:text-red-500 transition">View Details →</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Featured Product 3 -->
+                <div class="bg-gray-50 border border-gray-200 rounded-lg overflow-hidden shadow-md hover:shadow-xl transition duration-300">
+                    <img src="https://placehold.co/600x400/9CA3AF/ffffff?text=Denim+Jeans" alt="Denim Jeans" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <h3 class="text-xl font-semibold text-gray-900">Denim Jeans</h3>
+                        <p class="text-gray-600 mb-2">Classic denim, regular fit</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-lg font-bold text-red-700">₱1,399.00</span>
+                            <a href="shop.html" class="text-sm text-gray-700 hover:text-red-500 transition">View Details →</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center mt-8">
+                <a href="shop.html" class="inline-block bg-red-700 text-white font-semibold py-3 px-8 rounded-full shadow-lg hover:bg-red-600 transition duration-300">
+                    View All Products
+                </a>
+            </div>
+        </div>
+
+        <!-- Values Section -->
+        <div class="mt-16 bg-white p-10 shadow-xl rounded-lg">
+            <h2 class="text-3xl font-bold mb-3 text-gray-900 text-center">Our Values</h2>
+            <div class="section-title-line mx-auto"></div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mt-8">
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <span class="text-2xl text-red-700">♻️</span>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-900 mb-2">Sustainability</h3>
+                    <p class="text-gray-600">Ethically sourced materials and transparent supply chains.</p>
+                </div>
+                
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <span class="text-2xl text-red-700">✂️</span>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-900 mb-2">Quality</h3>
+                    <p class="text-gray-600">Durable garments designed to last beyond seasonal trends.</p>
+                </div>
+                
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <span class="text-2xl text-red-700">🌱</span>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-900 mb-2">Minimalism</h3>
+                    <p class="text-gray-600">Clean, versatile designs that complement your lifestyle.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white mt-16 py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-sm text-gray-400">
+            &copy; 2024 Kusei Apparel. All Rights Reserved. | Designed with Simplicity and Conscience.
+        </div>
+    </footer>
+
+    <script>
+        // Cart and Authentication functionality
+        let cart = [];
+
+        // Check if user is logged in
+        function isLoggedIn() {
+            return localStorage.getItem('currentUser') !== null;
+        }
+
+        function updateCartUI() {
+            const cartCountElement = document.getElementById('cart-count');
+            
+            const totalQuantity = cart.reduce((sum, item) => sum + item.quantity, 0);
+            
+            // Update Cart Count in Header
+            cartCountElement.textContent = totalQuantity;
+            cartCountElement.classList.toggle('opacity-0', totalQuantity === 0);
+        }
+
+        function updateAuthUI(loggedIn, displayName = '') {
+            const authLinks = document.getElementById('auth-links');
+            const userLinks = document.getElementById('user-links');
+            const userDisplay = document.getElementById('user-display');
+            
+            if (loggedIn) {
+                authLinks.classList.add('hidden');
+                userLinks.classList.remove('hidden');
+                userDisplay.textContent = `Welcome, ${displayName}!`;
+            } else {
+                authLinks.classList.remove('hidden');
+                userLinks.classList.add('hidden');
+            }
+        }
+
+        function logoutUser() {
+            localStorage.removeItem('currentUser');
+            updateAuthUI(false);
+            window.location.href = 'index.html';
+        }
+
+        // Check if user is already logged in
+        function checkExistingSession() {
+            const currentUser = localStorage.getItem('currentUser');
+            if (currentUser) {
+                const user = JSON.parse(currentUser);
+                updateAuthUI(true, user.name);
+            }
+        }
+
+        // --- INITIALIZATION ---
+        window.addEventListener('load', () => {
+            // Initial cart UI update and session check
+            updateCartUI();
+            checkExistingSession();
+        });
+    </script>
+</body>
+</html>
